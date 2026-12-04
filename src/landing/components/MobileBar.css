@@ -1,0 +1,47 @@
+/* Landing page only: every rule is scoped to .hl-root. */
+.hl-root {
+.thumbbar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .thumbbar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 45;
+    display: grid;
+    grid-template-columns: 1fr 0.8fr 1.2fr;
+    gap: 6px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--color-line);
+    background: rgba(14, 15, 18, 0.96);
+    backdrop-filter: blur(12px);
+  }
+
+  .thumbbar__item {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 14px;
+    background: var(--color-night-3);
+    color: var(--color-paper);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .thumbbar__item--main {
+    background: var(--color-coral);
+    color: #fff;
+  }
+
+  /* Keep the footer clear of the bar */
+  & {
+    padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+  }
+}
+}

@@ -1,0 +1,8 @@
+/* Kept from the old landing page's Contact.css, which was loaded on every
+   page. The admin, menu and login forms rely on it so their buttons and
+   inputs keep the font of the surrounding page. */
+button,
+input,
+textarea {
+  font-family: inherit;
+}

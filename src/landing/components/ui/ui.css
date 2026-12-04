@@ -1,0 +1,213 @@
+/* Landing page only: every rule is scoped to .hl-root. */
+.hl-root {
+/* =====================================================
+   Drawn objects: wordmark, phone, NFC card, table stand.
+   ===================================================== */
+
+/* ---------- Logo ---------- */
+/* Sized by the parent's font-size, so each spot sets one number. */
+.wordmark {
+  display: block;
+  width: auto;
+  height: 1.4em;
+}
+
+.wordmark--mark {
+  height: 1.2em;
+}
+
+/* ---------- Phone ---------- */
+/* The outer element is the size container, so the bezel, radius
+   and every screen inside scale with the phone's width (cqw). */
+.phone {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.phone__body {
+  position: relative;
+  aspect-ratio: 9 / 19.2;
+  padding: 3.2cqw;
+  border-radius: 14cqw;
+  background: linear-gradient(150deg, #3a3d47 0%, #15171c 40%, #0a0b0d 100%);
+  box-shadow:
+    inset 0 0 0 0.5cqw rgba(255, 255, 255, 0.09),
+    0 6cqw 12cqw -4cqw rgba(0, 0, 0, 0.55);
+}
+
+.phone__screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 11cqw;
+  background: #0b0c0f;
+}
+
+.phone__notch {
+  position: absolute;
+  top: 2.8cqw;
+  left: 50%;
+  z-index: 5;
+  width: 28cqw;
+  height: 7.6cqw;
+  border-radius: 99px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+/* ---------- NFC card ---------- */
+/* Outer element is the size container; the body uses cqw. */
+.nfc-card {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.nfc-card__body {
+  position: relative;
+  display: flex;
+  aspect-ratio: 85.6 / 54;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 7cqw 7.5cqw;
+  border-radius: 5.5cqw;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(255, 91, 58, 0.22) 0%, transparent 46%),
+    linear-gradient(135deg, #24262d 0%, #111216 60%, #0b0c0e 100%);
+  box-shadow:
+    inset 0 0 0 0.4cqw rgba(255, 255, 255, 0.08),
+    inset 0 0.6cqw 0 rgba(255, 255, 255, 0.07),
+    0 5cqw 10cqw -3cqw rgba(0, 0, 0, 0.6);
+  color: var(--color-paper);
+}
+
+.nfc-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nfc-card__mono {
+  display: grid;
+  width: 13cqw;
+  height: 13cqw;
+  place-items: center;
+  border: 0.5cqw solid rgba(244, 242, 237, 0.35);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 4.6cqw;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.nfc-card__tap {
+  width: 10cqw;
+  height: 10cqw;
+  color: rgba(244, 242, 237, 0.7);
+}
+
+.nfc-card__bottom {
+  display: grid;
+  gap: 1.4cqw;
+}
+
+.nfc-card__name {
+  font-family: var(--font-display);
+  font-size: 6.4cqw;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.nfc-card__co {
+  color: var(--color-mute);
+  font-size: 4.2cqw;
+  font-weight: 600;
+}
+
+.nfc-card__brand {
+  position: absolute;
+  right: 7.5cqw;
+  bottom: 7cqw;
+  font-size: 7cqw;
+  opacity: 0.9;
+}
+
+/* ---------- Table stand ---------- */
+.stand {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+}
+
+.stand__face {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  aspect-ratio: 10 / 14;
+  flex-direction: column;
+  align-items: center;
+  padding: 9cqw 9cqw 8cqw;
+  border-radius: 7cqw 7cqw 3cqw 3cqw;
+  background: linear-gradient(180deg, #fbfaf7 0%, #ece9e1 100%);
+  box-shadow:
+    inset 0 0 0 0.6cqw rgba(0, 0, 0, 0.06),
+    0 6cqw 12cqw -5cqw rgba(0, 0, 0, 0.55);
+  color: var(--color-ink);
+  text-align: center;
+}
+
+.stand__venue {
+  font-family: var(--font-display);
+  font-size: 7cqw;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.stand__qr {
+  width: 62cqw;
+  height: 62cqw;
+  margin-top: 7cqw;
+  color: var(--color-ink);
+}
+
+.stand__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.4cqw;
+  margin-top: 7cqw;
+  padding: 2.6cqw 5.6cqw;
+  border-radius: 99px;
+  background: var(--color-coral);
+  color: #fff;
+  font-size: 6cqw;
+  font-weight: 700;
+}
+
+.stand__tap {
+  width: 6.4cqw;
+  height: 6.4cqw;
+}
+
+.stand__sub {
+  margin-top: 3.4cqw;
+  color: var(--color-mute-ink);
+  font-size: 4.6cqw;
+  font-weight: 600;
+}
+
+.stand__table {
+  margin-top: auto;
+  color: var(--color-mute-ink);
+  font-size: 4.2cqw;
+  font-weight: 700;
+}
+
+.stand__base {
+  height: 9cqw;
+  margin: -2cqw -5cqw 0;
+  border-radius: 3cqw;
+  background: linear-gradient(180deg, #2a2c33 0%, #121317 100%);
+}
+}

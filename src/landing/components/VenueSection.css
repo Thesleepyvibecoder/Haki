@@ -1,0 +1,242 @@
+/* Landing page only: every rule is scoped to .hl-root. */
+.hl-root {
+.venue-sec {
+  background:
+    radial-gradient(50% 40% at 0% 30%, rgba(255, 91, 58, 0.08) 0%, transparent 70%),
+    var(--color-night);
+}
+
+.venue-sec__head {
+  display: grid;
+  max-width: 780px;
+  gap: 18px;
+}
+
+.venue-sec__head .kicker {
+  margin-bottom: 0;
+}
+
+.venue-sec__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 88px);
+  margin-top: clamp(40px, 6vw, 72px);
+}
+
+/* ---------- Feature tabs ---------- */
+.vtabs {
+  display: grid;
+  gap: 4px;
+}
+
+.vtab {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 18px 20px 18px 22px;
+  border: 0;
+  border-left: 3px solid var(--color-line);
+  border-radius: 0 14px 14px 0;
+  background: transparent;
+  color: var(--color-paper);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.vtab:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.vtab.is-active {
+  border-left-color: var(--color-coral);
+  background: var(--color-night-2);
+}
+
+.vtab__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.vtab__badge {
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: rgba(255, 91, 58, 0.16);
+  color: #ff9a84;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.vtab__text {
+  color: var(--color-mute);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.vtab:not(.is-active) .vtab__text {
+  display: none;
+}
+
+/* Phones show the active feature's text under the tab grid instead */
+.vtabs__note {
+  display: none;
+}
+
+/* ---------- Stand + phone stage ---------- */
+.venue-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4%;
+  padding: 40px 6% 0;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(180deg, transparent 70%, rgba(255, 255, 255, 0.04) 70%),
+    var(--color-night-2);
+}
+
+.venue-stage__stand {
+  width: 36%;
+  margin-bottom: 6%;
+}
+
+.venue-stage__phone {
+  width: 52%;
+  margin-bottom: -30%;
+}
+
+/* ---------- Plans ---------- */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: clamp(48px, 7vw, 88px);
+}
+
+.plan {
+  padding: 28px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-night-2);
+}
+
+.plan--featured {
+  border-color: rgba(255, 91, 58, 0.5);
+}
+
+.plan__name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.plan__text {
+  margin-top: 8px;
+  color: var(--color-mute);
+}
+
+.plan ul {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plan li {
+  display: flex;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.plan li svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--color-coral);
+  font-size: 18px;
+}
+
+.venue-sec__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 32px;
+}
+
+@media (max-width: 920px) {
+  .venue-sec__body {
+    grid-template-columns: 1fr;
+  }
+
+  .venue-stage {
+    order: -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .plans {
+    grid-template-columns: 1fr;
+  }
+
+  .vtabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .vtab {
+    border-left: 0;
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+    padding: 14px;
+  }
+
+  .vtab.is-active {
+    border-color: var(--color-coral);
+  }
+
+  .vtab__title {
+    font-size: 15px;
+  }
+
+  .vtab__badge {
+    font-size: 12px;
+  }
+
+  .vtab .vtab__text {
+    display: none;
+  }
+
+  .vtabs__note {
+    display: block;
+    grid-column: 1 / -1;
+    margin-top: 6px;
+    color: var(--color-mute);
+    font-size: 15px;
+  }
+
+  .venue-stage {
+    padding-top: 28px;
+  }
+
+  .venue-sec__actions .hl-btn {
+    flex: 1 1 100%;
+  }
+}
+}

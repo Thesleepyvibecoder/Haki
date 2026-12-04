@@ -1,0 +1,170 @@
+/* Landing page only: every rule is scoped to .hl-root. */
+.hl-root {
+.card-sec__head {
+  display: grid;
+  max-width: 760px;
+  gap: 18px;
+}
+
+.card-sec__head .kicker {
+  margin-bottom: 0;
+}
+
+.card-sec__body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(40px, 6vw, 96px);
+  margin-top: clamp(40px, 6vw, 72px);
+}
+
+/* Phone and card stay in view while the features scroll past */
+.card-sec__sticky {
+  position: sticky;
+  top: 100px;
+  padding-bottom: 60px;
+}
+
+.card-sec__phone {
+  width: min(290px, 70%);
+  margin-left: 18%;
+}
+
+.card-sec__card {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: min(300px, 64%);
+  transform: rotate(-8deg);
+}
+
+.card-feats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-feats li {
+  padding-top: 18px;
+  border-top: 2px solid var(--color-ink);
+}
+
+.card-feats h3 {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.card-feats p {
+  margin-top: 6px;
+  color: var(--color-mute-ink);
+  font-size: 16px;
+}
+
+/* ---------- Paper vs Haki ---------- */
+.compare {
+  margin-top: 56px;
+}
+
+.compare__title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.compare__table {
+  margin-top: 18px;
+  overflow: hidden;
+  border: 1px solid var(--color-paper-2);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.compare__row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 16px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--color-paper-2);
+  font-size: 15px;
+}
+
+.compare__row:first-child {
+  border-top: 0;
+}
+
+.compare__row--head {
+  background: var(--color-paper);
+  color: var(--color-mute-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.compare__row--head span:last-child {
+  color: var(--color-coral-deep);
+}
+
+.compare__row [role="rowheader"] {
+  font-weight: 800;
+}
+
+.compare__row [role="cell"]:nth-child(2) {
+  color: var(--color-mute-ink);
+}
+
+.compare__row [role="cell"]:last-child {
+  font-weight: 600;
+}
+
+.card-sec__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 36px 0 14px;
+}
+
+.card-sec .sample-note {
+  color: var(--color-mute-ink);
+}
+
+@media (max-width: 920px) {
+  .card-sec__body {
+    grid-template-columns: 1fr;
+  }
+
+  .card-sec__sticky {
+    position: relative;
+    top: 0;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .card-feats {
+    grid-template-columns: 1fr;
+  }
+
+  .compare__row--head {
+    display: none;
+  }
+
+  .compare__row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .compare__row [role="cell"]::before {
+    content: attr(data-l) ": ";
+    color: var(--color-mute-ink);
+    font-weight: 600;
+  }
+
+  .card-sec__actions .hl-btn {
+    flex: 1 1 100%;
+  }
+}
+}

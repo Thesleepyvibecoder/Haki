@@ -1,0 +1,204 @@
+/* Landing page only: every rule is scoped to .hl-root. */
+.hl-root {
+.hl-hero {
+  padding: 116px var(--gutter) clamp(56px, 7vw, 96px);
+  background:
+    radial-gradient(60% 50% at 85% 0%, rgba(255, 91, 58, 0.12) 0%, transparent 70%),
+    var(--color-night);
+}
+
+.hero__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 24px 64px;
+}
+
+.hero__title {
+  font-size: clamp(36px, 5.2vw, 72px);
+}
+
+.hero__lede {
+  padding-bottom: 8px;
+}
+
+.hero__doors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: clamp(36px, 5vw, 64px);
+}
+
+/* ---------- Door ---------- */
+.door {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-night-2);
+  color: var(--color-paper);
+  text-decoration: none;
+  transition: border-color 200ms ease;
+}
+
+.door:hover {
+  border-color: #464a55;
+}
+
+.door__scene {
+  position: relative;
+  height: clamp(300px, 34vw, 430px);
+  overflow: hidden;
+  background:
+    radial-gradient(70% 60% at 50% 100%, rgba(255, 255, 255, 0.06) 0%, transparent 70%),
+    var(--color-night-2);
+}
+
+.door__phone {
+  position: absolute;
+  top: 9%;
+  width: 40%;
+  transition: transform 500ms var(--ease-out);
+}
+
+.door__object {
+  position: absolute;
+  transition: transform 500ms var(--ease-out);
+}
+
+/* Card door: phone on the right, card in front on the left */
+.door--card .door__phone {
+  right: 12%;
+}
+
+.door__object--card {
+  bottom: 14%;
+  left: 7%;
+  z-index: 2;
+  width: 50%;
+  transform: rotate(-9deg);
+}
+
+.door--card:hover .door__object--card,
+.door--card:focus-visible .door__object--card {
+  transform: translate(22%, -16%) rotate(-3deg);
+}
+
+/* Venue door: stand on the left, phone on the right */
+.door__object--stand {
+  bottom: -6%;
+  left: 10%;
+  z-index: 2;
+  width: 35%;
+}
+
+.door--venue .door__phone {
+  right: 10%;
+}
+
+.door--venue:hover .door__phone,
+.door--venue:focus-visible .door__phone {
+  transform: translateY(-4%);
+}
+
+/* The coral ring is the "tap" moment: it pulses where object meets phone */
+.door__ring {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  z-index: 3;
+  width: 18%;
+  aspect-ratio: 1;
+  border: 2px solid var(--color-coral);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.5);
+  pointer-events: none;
+}
+
+.door:hover .door__ring,
+.door:focus-visible .door__ring {
+  animation: hl-door-tap 1.2s var(--ease-out) 0.25s 2;
+}
+
+
+
+.door__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px 22px;
+  border-top: 1px solid var(--color-line);
+}
+
+.door__label span {
+  display: grid;
+  gap: 2px;
+  color: var(--color-mute);
+  font-size: 15px;
+}
+
+.door__label strong {
+  color: var(--color-paper);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.door__arrow {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  padding: 13px;
+  border-radius: 50%;
+  background: var(--color-paper);
+  color: var(--color-night);
+  transition:
+    transform 200ms var(--ease-out),
+    background-color 200ms ease;
+}
+
+.door:hover .door__arrow {
+  background: var(--color-coral);
+  color: #fff;
+  transform: translateX(4px);
+}
+
+@media (max-width: 920px) {
+  .hero__head {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .hl-hero {
+    padding-top: 100px;
+  }
+
+  .hero__doors {
+    grid-template-columns: 1fr;
+  }
+
+  .door__scene {
+    height: 330px;
+  }
+
+  .door__phone {
+    width: 44%;
+  }
+}
+}
+
+@keyframes hl-door-tap {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.8);
+  }
+}

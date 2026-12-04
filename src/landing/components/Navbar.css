@@ -1,0 +1,149 @@
+/* Landing page only: every rule is scoped to .hl-root. */
+.hl-root {
+.nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.nav.is-solid {
+  border-bottom-color: var(--color-line);
+  background: rgba(14, 15, 18, 0.88);
+  backdrop-filter: blur(14px);
+}
+
+.nav__inner {
+  display: flex;
+  max-width: var(--max);
+  align-items: center;
+  gap: 28px;
+  margin: 0 auto;
+  padding: 12px var(--gutter);
+}
+
+.nav__brand {
+  margin-right: auto;
+  color: var(--color-paper);
+  font-size: 26px;
+  text-decoration: none;
+}
+
+.nav__links {
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__links a {
+  position: relative;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 12px;
+  color: #c9ccd3;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.nav__links a::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: 6px;
+  left: 12px;
+  height: 2px;
+  background: var(--color-coral);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms var(--ease-out);
+}
+
+.nav__links a:hover,
+.nav__links a.is-active {
+  color: var(--color-paper);
+}
+
+.nav__links a:hover::after,
+.nav__links a.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav__cta {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 15px;
+}
+
+.nav__toggle {
+  display: none;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--color-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-paper);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.nav__menu {
+  display: none;
+}
+
+@media (max-width: 920px) {
+  .nav__links,
+  .nav__cta {
+    display: none;
+  }
+
+  .nav__toggle {
+    display: inline-flex;
+  }
+
+  .nav__menu {
+    display: grid;
+    max-height: 0;
+    gap: 18px;
+    overflow: hidden;
+    padding: 0 var(--gutter);
+    transition:
+      max-height 320ms var(--ease-out),
+      padding 320ms var(--ease-out);
+  }
+
+  .nav__menu.is-open {
+    max-height: 460px;
+    padding-bottom: 22px;
+  }
+
+  .nav__menu ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav__menu li a {
+    display: flex;
+    min-height: 56px;
+    align-items: center;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-paper);
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+}
+}

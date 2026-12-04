@@ -1,0 +1,216 @@
+/* =====================================================
+   HAKI LANDING PAGE: tokens and base styles.
+   Everything is scoped to .hl-root (the landing page's
+   wrapper), so nothing here can reach the admin, menu,
+   stand, profile or analytics pages.
+
+   Night graphite ground, warm paper for calm reading
+   bands, and one coral accent for every tap and action.
+   ===================================================== */
+
+.hl-root {
+  --color-night: #0e0f12;
+  --color-night-2: #16181d;
+  --color-night-3: #1f2229;
+  --color-line: #2a2d35;
+  --color-paper: #f4f2ed;
+  --color-paper-2: #e8e5dd;
+  --color-ink: #121317;
+  --color-mute: #9a9da6;
+  --color-mute-ink: #5d6068;
+  --color-coral: #ff5b3a;
+  --color-coral-deep: #e8462a;
+  --color-call: #3b6cff;
+  --color-whatsapp: #25d366;
+  --color-veg: #1f9d55;
+  --color-nonveg: #c0392b;
+
+  --font-display: "Unbounded", "Arial Black", sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --gutter: max(5vw, 18px);
+  --max: 1220px;
+  --radius: 22px;
+
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--color-night);
+  color: var(--color-paper);
+  color-scheme: dark;
+  font: 16px/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The site's global CSS sets Poppins on every element; inside the
+   landing, text inherits the landing fonts instead. */
+.hl-root *,
+.hl-root *::before,
+.hl-root *::after {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.hl-root * {
+  min-width: 0;
+}
+
+.hl-root section[id] {
+  scroll-margin-top: 76px;
+}
+
+.hl-root img,
+.hl-root svg {
+  max-width: 100%;
+}
+
+.hl-root :is(h1, h2, h3, p) {
+  margin: 0;
+}
+
+.hl-root :is(button, input, select, textarea) {
+  font: inherit;
+}
+
+.hl-root a {
+  color: inherit;
+}
+
+.hl-root :focus-visible {
+  outline: 3px solid var(--color-coral);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hl-root *,
+  .hl-root *::before,
+  .hl-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Shared layout ---------- */
+.hl-root .band {
+  padding: clamp(64px, 9vw, 128px) var(--gutter);
+}
+
+.hl-root .wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+.hl-root .band--paper {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* ---------- Shared type ---------- */
+.hl-root .display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.hl-root .h2 {
+  font-size: clamp(30px, 4.2vw, 52px);
+}
+
+.hl-root .lede {
+  max-width: 52ch;
+  color: var(--color-mute);
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.6;
+}
+
+.hl-root .band--paper .lede {
+  color: var(--color-mute-ink);
+}
+
+.hl-root .kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  color: var(--color-coral);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.hl-root .kicker::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ---------- Buttons ---------- */
+.hl-root .hl-btn {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 24px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.hl-root .hl-btn:active {
+  transform: translateY(2px);
+}
+
+.hl-root .hl-btn svg {
+  flex: none;
+  font-size: 18px;
+}
+
+.hl-root .btn--coral {
+  background: var(--color-coral);
+  color: #fff;
+}
+
+.hl-root .btn--coral:hover {
+  background: var(--color-coral-deep);
+}
+
+.hl-root .btn--line {
+  border-color: rgba(244, 242, 237, 0.28);
+  background: transparent;
+  color: var(--color-paper);
+}
+
+.hl-root .btn--line:hover {
+  border-color: var(--color-paper);
+}
+
+.hl-root .band--paper .btn--line {
+  border-color: rgba(18, 19, 23, 0.25);
+  color: var(--color-ink);
+}
+
+.hl-root .band--paper .btn--line:hover {
+  border-color: var(--color-ink);
+}
+
+.hl-root .sample-note {
+  color: var(--color-mute);
+  font-size: 13px;
+}
