@@ -13,7 +13,10 @@ const THEMES={
   "Classic Light":{bg:"#ffffff",panel:"#f5f5f5",panel2:"#ebebeb",accent:"#171717",accent2:"#000000",cream:"#171717",gold:"#171717",muted:"#666666",text:"#171717"}
 };
 const defaultHours=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].map(day=>({day,open:"10:30",close:"23:30",closed:false}));
-const fmtTime=value=>{if(!value)return "";const [h,m]=String(value).split(":").map(Number);const hour=h%12||12;return `${hour}:${String(m||0).padStart(2,"0")} ${h>=12?"PM":"AM"}`};
+// Hours are typed by hand, so accept 24-hour ("23:30") and 12-hour ("11:00 pm", "11 PM") times.
+const fmtTime=value=>{const raw=String(value||"").trim();const t=raw.match(/^(\d{1,2})(?:[:.](\d{1,2}))?\s*(?:([ap])\.?\s*m\.?)?$/i);if(!t)return raw;let h=Number(t[1]);const m=Number(t[2]||0),half=t[3]?.toLowerCase();if(h>24||m>59||(half&&(h<1||h>12)))return raw;if(half)h=h%12+(half==="p"?12:0);h%=24;return `${h%12||12}:${String(m).padStart(2,"0")} ${h>=12?"PM":"AM"}`};
+// "Food" -> "Food Menu"; titles that already say menu stay as typed, and the editor's default name reads as plain "Menu".
+const menuHeading=title=>{const t=String(title||"").trim();return !t||/^new menu$/i.test(t)?"Menu":/\bmenus?\b/i.test(t)?t:`${t} Menu`};
 const safeUrl=value=>{try{const u=new URL(value);return ["http:","https:"].includes(u.protocol)?u.href:""}catch{return ""}};
 
 export default function DigitalMenu({businessSlug,menuSlug}){
@@ -57,8 +60,8 @@ export default function DigitalMenu({businessSlug,menuSlug}){
    </div>
   </main>
   <div className={`modal ${menuOpen?"open":""}`} onMouseDown={e=>{if(e.target===e.currentTarget)setMenuOpen(false)}} aria-hidden={!menuOpen}>
-   <div className="sheet" role="dialog" aria-modal="true" aria-label={`${m.title} menu`}>
-    <div className="sheet-head"><div><h2>{d.modalTitle||`${m.title} Menu`}</h2>{d.modalSubtitle&&<div className="sheet-subtitle">{d.modalSubtitle}</div>}</div><button className="close" type="button" onClick={()=>setMenuOpen(false)} aria-label="Close menu">×</button></div>
+   <div className="sheet" role="dialog" aria-modal="true" aria-label={menuHeading(m.title)}>
+    <div className="sheet-head"><div><h2>{d.modalTitle||menuHeading(m.title)}</h2>{d.modalSubtitle&&<div className="sheet-subtitle">{d.modalSubtitle}</div>}</div><button className="close" type="button" onClick={()=>setMenuOpen(false)} aria-label="Close menu">×</button></div>
     <div className="tabs"><button type="button" className={`tab ${activeCategory==="all"?"active":""}`} onClick={()=>setActiveCategory("all")}>All</button>{cats.map(c=><button type="button" key={c.id||c.name} className={`tab ${activeCategory===c.name?"active":""}`} onClick={()=>setActiveCategory(c.name)}>{c.name}</button>)}</div>
     <div className="menu-items">{cats.filter(c=>activeCategory==="all"||c.name===activeCategory).map(c=><section key={c.id||c.name}><div className="category">{c.name}</div>{(c.items||[]).filter(i=>i.available!==false).map((item,i)=><article className="item" key={`${item.id||item.name}-${i}`}><div><b>{item.name}</b>{item.description&&<p>{item.description}</p>}</div>{item.price&&<span className="price">{String(item.price).match(/^(₹|Rs\.?)/i)?item.price:`₹${item.price}`}</span>}</article>)}</section>)}{cats.length===0&&<p className="cafe-empty-menu">Menu items will appear here once added.</p>}</div>
    </div>
